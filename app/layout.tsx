@@ -9,7 +9,6 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Parth Gujare", template: "%s · Parth Gujare" },
   description: "I work on product at Ramp and live in New York. Lately, I’ve been building AI agents for our sales team.",
-  icons: { icon: "/pg.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
