@@ -1,36 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import Navigation from "./navigation";
+import EmailContact from "./email-contact";
+import { CityProvider } from "./village";
+import "@fontsource-variable/inter";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Parth Gujare",
-  description: "Parth Gujare's personal website",
+  title: { default: "Parth Gujare", template: "%s · Parth Gujare" },
+  description: "I work on product at Ramp and live in New York. Lately, I’ve been building AI agents for our sales team.",
+  icons: { icon: "/pg.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-      <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💼</text></svg>" />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body>
+        <div className="site">
+          <CityProvider>
+            <Navigation />
+            <main>{children}</main>
+            <footer className="contacts">
+              <a href="https://x.com/parthgujare_" target="_blank" rel="noopener noreferrer">X</a>
+              <a href="https://linkedin.com/in/parthgujare" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <EmailContact />
+            </footer>
+          </CityProvider>
+        </div>
+        <Analytics />
       </body>
     </html>
   );

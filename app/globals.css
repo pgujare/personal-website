@@ -1,29 +1,121 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  background: #1e1e1e;
+  color: #999;
+  font: 15px/1.55 "Inter Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.site {
+  width: min(570px, 100% - 44px);
+  margin: clamp(64px, 15vh, 120px) auto 100px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+header { margin-bottom: 28px; }
+
+.contacts {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  color: #bbb;
+  font-size: 14px;
+}
+
+.contacts a { padding: 5px 0; }
+.email-contact { display: inline-flex; align-items: center; position: relative; }
+.email-contact button { display: grid; place-items: center; width: 32px; height: 32px; }
+@media (hover: hover) {
+  .email-contact:not(:hover):not(:has(:focus-visible)) button { opacity: 0; }
+}
+.email-contact button:hover { color: #9ecaff; }
+.email-contact [role="status"] { position: absolute; top: 100%; right: 0; font-size: 12px; }
+nav { display: grid; justify-items: start; margin-top: 16px; }
+nav a { padding: 2px 0; }
+@media (min-width: 900px) {
+  header { margin-bottom: 0; padding-bottom: 24px; position: relative; }
+  nav {
+    width: max-content;
+    position: absolute;
+    top: calc(100% - 2px);
+    right: calc(100% + 40px);
+    justify-items: end;
+    margin-top: 0;
   }
 }
+nav a[aria-current] { font-weight: 500; }
+/* Interpolate whole frames so reversing mid-wipe never splits a sprite. */
+@property --name-frame {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: true;
+}
+.name {
+  display: inline-grid;
+  vertical-align: top;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.name span, .name::after {
+  grid-area: 1 / 1;
+  mask: url("/name-wipe.png") no-repeat;
+  mask-size: 3200% 200%;
+  mask-position: calc(var(--name-frame) * 100% / 31) var(--mask-row, 100%);
+}
+.name::after {
+  content: "";
+  background: url("/parth-pixel.png") center 65% / 100% auto no-repeat;
+  image-rendering: pixelated;
+  --mask-row: 0%;
+}
+.name:focus-visible { --name-frame: 31; }
+@media (hover: hover) {
+  .name:hover { --name-frame: 31; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .name { transition: --name-frame 500ms linear; }
+  .name[data-tapped="true"] { animation: pixel-name 1.6s linear; }
+}
+@keyframes pixel-name {
+  0%, 100% { --name-frame: 0; }
+  30%, 70% { --name-frame: 31; }
+}
+.name, .name:hover, [aria-current], main a { color: #fafafa; }
+a:hover { color: #9ecaff; }
+:focus-visible { outline: 2px solid #9ecaff; outline-offset: 3px; }
+button { cursor: pointer; }
+p + p { margin-top: 12px; }
+.questions section { margin: 24px 0; }
+.questions h2, .writing h2 { color: #fafafa; font-weight: 500; margin-bottom: 5px; }
+.writing section + section { margin-top: 28px; }
+.writing li { margin-top: 14px; }
+.writing li p { font-size: 13px; margin-top: 2px; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.ball {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  vertical-align: middle;
 }
 
+.investment {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 4px 14px;
+  align-items: baseline;
+  margin-top: 25px;
+}
 
+.investment small {
+  font-size: 13px;
+}
 
+@media (max-width: 610px) {
+  .site { margin-top: 40px; }
+  nav a { padding: 5px 0; }
+  .investment { grid-template-columns: 1fr auto; }
+  .investment > span { grid-row: 2; grid-column: 1/-1; }
+}
